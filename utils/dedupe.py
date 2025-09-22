@@ -1,15 +1,26 @@
 from rapidfuzz import fuzz
 
 class DedupeCache:
-    def __init__(self, sheet_client):
-        rows, header = sheet_client.all_rows()
+    def __init__(self, sheet_client=None):
         self.emails = set()
         self.phones = set()
+
+        if sheet_client is None:
+            return
+
+        try:
+            rows, header = sheet_client.all_rows()
+        except Exception:
+            return
+
         try:
             e_idx = header.index("Emails")
+        except ValueError:
+            e_idx = None
+        try:
             p_idx = header.index("Phones")
         except ValueError:
-            e_idx = p_idx = None
+            p_idx = None
 
         if rows and e_idx is not None:
             for r in rows:

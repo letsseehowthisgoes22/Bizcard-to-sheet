@@ -117,8 +117,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.gui:
-        from app.gui import main as gui_main
-        gui_main()
+        from app.gui import run_gui
+        run_gui()
         sys.exit(0)
 
     sheet = SheetClient(config.GOOGLE_SERVICE_ACCOUNT_JSON, config.SHEET_ID, config.SHEET_TAB_NAME)
